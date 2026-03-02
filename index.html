@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Offline Money Tracker PWA that keeps every rupee accounted for."/>
+    <meta name="theme-color" content="#0b5f53">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <title>Money Tracker</title>
+</head>
+<body>
+    <header class="app-header">
+        <div class="balance-card card">
+            <div class="balance-label">Remaining Balance</div>
+            <div class="balance-value" id="balanceValue">0</div>
+            <div class="salary-controls">
+                <label class="field-label" for="salaryInput">Monthly Salary / Budget</label>
+                <div class="salary-row">
+                    <select id="currencySelect" aria-label="Currency">
+                        <option value="₹" selected>₹ INR</option>
+                        <option value="$">$ USD</option>
+                        <option value="€">€ EUR</option>
+                        <option value="£">£ GBP</option>
+                        <option value="¥">¥ JPY</option>
+                    </select>
+                    <input type="number" id="salaryInput" min="0" step="0.01" placeholder="0" aria-label="Salary amount">
+                    <button type="button" id="saveSalaryBtn" class="primary-btn">Save</button>
+                </div>
+                <p class="helper-text">Adjust the salary anytime. The balance updates instantly.</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="actions">
+            <button id="toggleExpenseForm" class="primary-btn">Add Expense</button>
+            <div class="backup-actions">
+                <button id="exportBtn" class="secondary-btn" type="button">Export Backup</button>
+                <label class="secondary-btn file-input">
+                    <input type="file" id="importFile" accept="application/json" hidden>
+                    Import Backup
+                </label>
+            </div>
+        </section>
+
+        <section id="expenseFormSection" class="card collapsible hidden" aria-live="polite">
+            <h2 id="expenseFormTitle">Add Expense</h2>
+            <form id="expenseForm" autocomplete="off">
+                <div class="form-grid">
+                    <label>
+                        <span class="field-label">Title / Reason</span>
+                        <input type="text" id="expenseTitle" required maxlength="60" placeholder="Groceries">
+                    </label>
+                    <label>
+                        <span class="field-label">Amount</span>
+                        <input type="number" id="expenseAmount" required min="0" step="0.01" placeholder="0">
+                    </label>
+                    <label>
+                        <span class="field-label">Category (optional)</span>
+                        <input type="text" id="expenseCategory" maxlength="40" placeholder="Food">
+                    </label>
+                    <label>
+                        <span class="field-label">Date</span>
+                        <input type="date" id="expenseDate" required>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="submitExpenseBtn">Save Expense</button>
+                    <button type="button" class="text-btn" id="cancelEditBtn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card filters">
+            <h2>Search & Filter</h2>
+            <form id="filterForm" class="filter-grid">
+                <label>
+                    <span class="field-label">Search title</span>
+                    <input type="text" id="searchInput" placeholder="Type to search">
+                </label>
+                <label>
+                    <span class="field-label">Category</span>
+                    <input type="text" id="filterCategory" placeholder="Match category">
+                </label>
+                <label>
+                    <span class="field-label">From</span>
+                    <input type="date" id="filterStart">
+                </label>
+                <label>
+                    <span class="field-label">To</span>
+                    <input type="date" id="filterEnd">
+                </label>
+                <button type="reset" class="secondary-btn">Clear Filters</button>
+            </form>
+        </section>
+
+        <section class="card list-card" aria-live="polite">
+            <div class="list-header">
+                <h2>Expense History</h2>
+                <span id="expenseCount" class="badge">0</span>
+            </div>
+            <ul id="expenseList" class="expense-list"></ul>
+            <p class="empty-state" id="emptyState">No expenses yet. Add your first one!</p>
+        </section>
+
+        <section class="card guide-card">
+            <h2>Install & Offline Tips</h2>
+            <p>Use your browser menu and tap <strong>Add to Home Screen</strong> to install Money Tracker. Everything runs offline once cached.</p>
+            <p>The app uses IndexedDB so your data stays on this device. Use backups to move data to another phone.</p>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
